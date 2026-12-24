@@ -26,7 +26,7 @@
     <!-- Privacy Content -->
     <main class="legal-page">
         <h1 class="legal-title">Privacy Policy</h1>
-        <p class="legal-updated">Last updated: February 15, 2026</p>
+        <p class="legal-updated">Last updated: December 24, 2026</p>
 
         <p class="legal-intro">
             Coursi ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use the Coursi application.
@@ -41,16 +41,19 @@
                 <strong>Device Information:</strong> We collect a device identifier (UUID), device name, and platform type to manage your registered devices and enforce subscription device limits.
             </p>
             <p>
-                <strong>LMS Credentials:</strong> Your Canvas API token and Learning Suite session credentials are stored locally on your device in encrypted secure storage. These credentials are never transmitted to our servers.
+                <strong>LMS Credentials:</strong> Your Canvas access token or sign-in cookies, and your Learning Suite sign-in cookies, are stored locally on your device in encrypted secure storage. These credentials are never transmitted to our servers.
             </p>
             <p>
-                <strong>Course Data:</strong> Courses, assignments, announcements, grades, and documents synced from your learning management systems are stored locally on your device.
+                <strong>Course Data:</strong> Courses, assignments, announcements, grades, and documents synced from your learning management systems are stored on your device. Coursi's servers keep no copy of them, but parts of them leave your device for AI features. When you ask a question, the parts that help answer it go to the AI provider: text from your documents, and details such as assignments, due dates, grades, announcements and calendar events. When your documents are indexed for search, their text goes to an AI provider. When you add a PDF of up to 30 pages, or a photo, the whole file may go to an AI provider to read its text. An answer that quotes your course materials is saved with the chat.
             </p>
             <p>
-                <strong>Chat Messages:</strong> When you use the AI chat feature with our managed service, your messages are transmitted through our servers to third-party AI providers and are stored on our servers until you delete them.
+                <strong>Chat Messages:</strong> When you use the AI chat feature with our managed service, your messages are transmitted through our servers to third-party AI providers. Your chats are stored on our servers so they can reach your other devices, including when you use your own API key. Deleting a chat removes it from your device; its messages stay on our servers until you delete your account.
             </p>
             <p>
-                <strong>API Keys (BYOK):</strong> If you use the Bring Your Own Key tier, your API keys are stored locally on your device in encrypted secure storage and are never sent to our servers. Messages in BYOK mode are sent directly from your device to your chosen AI provider.
+                <strong>API Keys (BYOK):</strong> If you use the Bring Your Own Key tier, your API keys are stored locally on your device in encrypted secure storage and are never sent to our servers. Messages in BYOK mode are sent directly from your device to your chosen AI provider. Your chat history is still saved on our servers. If your only key is for Anthropic, which has no indexing service, the text of your documents passes through our servers to OpenAI to be indexed, and we do not keep it.
+            </p>
+            <p>
+                <strong>Feedback:</strong> When you send feedback in the app, your message, email address, plan, app version and platform are stored in our private issue tracker on GitHub.
             </p>
         </div>
 
@@ -62,8 +65,8 @@
                 <li>Provide AI-powered chat assistance about your course materials</li>
                 <li>Track usage to enforce subscription tier limits</li>
                 <li>Manage your account and registered devices</li>
-                <li>Process payments through Stripe</li>
-                <li>Sync your settings and chat history across your devices</li>
+                <li>Process payments through Apple or Stripe</li>
+                <li>Sync your settings, chats, calendar and study progress across your devices</li>
             </ul>
         </div>
 
@@ -71,8 +74,10 @@
             <h2>3. Third-Party Services</h2>
             <p>We use the following third-party services to operate Coursi:</p>
             <ul>
-                <li><strong>AI Providers (OpenAI, Anthropic, Google):</strong> Your chat messages are forwarded to these providers to generate AI responses. Each provider has its own privacy policy governing how they handle data.</li>
-                <li><strong>Stripe:</strong> Processes subscription payments. We do not store your payment card details.</li>
+                <li><strong>AI Providers (OpenAI, Anthropic, Google):</strong> Your chat messages and the parts of your course materials described above are sent to these providers to generate answers, index your documents and read the files you add. Each provider has its own privacy policy governing how they handle data.</li>
+                <li><strong>Apple:</strong> Processes subscriptions bought in the iPhone, iPad and Mac app.</li>
+                <li><strong>Stripe:</strong> Processes subscriptions bought in the app on other platforms. We never receive or store your payment card details.</li>
+                <li><strong>GitHub:</strong> Stores the feedback you send us.</li>
                 <li><strong>Cloudflare:</strong> Hosts our backend services.</li>
                 <li><strong>Resend:</strong> Sends authentication emails (magic links) to your email address.</li>
             </ul>
@@ -84,16 +89,16 @@
                 <strong>Local Data:</strong> Credentials, API keys, and preferences are stored in platform-encrypted secure storage (Keychain on iOS/macOS, EncryptedSharedPreferences on Android). Course data, documents, and embeddings are stored in a local database on your device.
             </p>
             <p>
-                <strong>Server Data:</strong> Our backend stores your account information, device registrations, usage counts, subscription status, and chat messages. Backend data is hosted on Cloudflare infrastructure.
+                <strong>Server Data:</strong> Our backend stores your account information, device registrations, subscription status, records of your AI use (the model, the amount and the time), your chats, your settings, the calendar events you create or change with their notes and places, your event types, which assignments you marked done or planned, the names, colors and hidden state you give courses, your progress on study topics, and referrals. Backend data is hosted on Cloudflare infrastructure.
             </p>
         </div>
 
         <div class="legal-section">
             <h2>5. Data Retention</h2>
             <ul>
-                <li>Chat messages are retained on our servers until you delete them.</li>
+                <li>Chat messages are kept on our servers until you delete your account.</li>
                 <li>Usage counts reset at the beginning of each billing period.</li>
-                <li>When you delete your account, all associated data is permanently removed from our servers, including chat messages, device registrations, and usage history.</li>
+                <li>When you delete your account, your account and the data stored with it are removed from our servers, including chats, calendar, device registrations and usage history. We keep a short security log (an account number, a device identifier, and an IP address if you entered a referral code). Feedback you sent, and payment records held by Apple or Stripe, are not removed with your account.</li>
                 <li>Local data on your device can be cleared at any time through the app settings.</li>
             </ul>
         </div>
@@ -120,7 +125,7 @@
                 <li>Delete your account and all associated data at any time via Settings &gt; Manage Account</li>
                 <li>Clear local data (courses, documents, chats) at any time via Settings &gt; Data Management</li>
                 <li>Remove individual devices from your account</li>
-                <li>Opt out of managed AI services by using the BYOK tier, which sends messages directly to your chosen provider without passing through our servers</li>
+                <li>Opt out of managed AI services by using the BYOK tier, which sends your questions directly to your chosen provider. Your chat history is still saved on our servers.</li>
             </ul>
         </div>
 
